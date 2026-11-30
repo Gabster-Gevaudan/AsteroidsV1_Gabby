@@ -269,6 +269,7 @@ GameObject:
   - component: {fileID: 262187310}
   - component: {fileID: 262187313}
   - component: {fileID: 262187314}
+  - component: {fileID: 262187315}
   m_Layer: 0
   m_Name: Spaceship_0
   m_TagString: Untagged
@@ -390,7 +391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveShip
   _bullet: {fileID: 2953128757006269893, guid: e803bf677606d3e44a4a460008ab8491, type: 3}
-  _healthMax: 1
+  _healthMax: 5
   _healthCurrent: 0
   _moveForce: 30
   _rotateSpeed: 50
@@ -398,7 +399,7 @@ MonoBehaviour:
   Flash: {fileID: 62752654}
   ExplosionRef: {fileID: 5569600136175785233, guid: 8eab5336bdd3ddf4abd09c34248cb83c, type: 3}
   Shake: {fileID: 0}
-  GameOver: {fileID: 0}
+  GameOverUI: {fileID: 0}
 --- !u!60 &262187314
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -449,6 +450,18 @@ PolygonCollider2D:
       - {x: -0.33239847, y: -0.305}
       - {x: 0.32941198, y: -0.305}
   m_UseDelaunayMesh: 1
+--- !u!114 &262187315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 262187309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31dd9b991d0f958428706cf16c21f7ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoarderControl
 --- !u!1 &296069864
 GameObject:
   m_ObjectHideFlags: 0
@@ -735,6 +748,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -855,6 +869,78 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2bd0e60280e487458666eee43339513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Escape
+--- !u!1 &579120052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 579120055}
+  - component: {fileID: 579120054}
+  - component: {fileID: 579120053}
+  m_Layer: 0
+  m_Name: PelletSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: -1412012063857583412, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &579120053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579120052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d77c651fce913478dad97583222ec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealSpawner
+  _spawnPoint: {fileID: 579120055}
+  _pelletPrefab: {fileID: 3489197167984159301, guid: bee35a990a9409f4b8ddd29a93d42afd, type: 3}
+--- !u!114 &579120054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579120052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef49ea78ce98de8409558ec3364baff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnMover
+  _amp: 0
+--- !u!4 &579120055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579120052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.98, y: -0.29, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1555,7 +1641,7 @@ Transform:
   m_GameObject: {fileID: 1304543137}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: -0, z: 0}
+  m_LocalPosition: {x: 12, y: 0.28, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2308,3 +2394,4 @@ SceneRoots:
   - {fileID: 1566383118}
   - {fileID: 1084640502}
   - {fileID: 1304543138}
+  - {fileID: 579120055}

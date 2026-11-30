@@ -100,6 +100,11 @@ public class MoveShip : MonoBehaviour
         StartCoroutine(Shake.ShakeRoutine());
     }
 
+    public void Heal(int heal)
+    {
+        _healthCurrent = _healthCurrent + heal;
+    }
+
     public void Explode()
     {
         Instantiate(ExplosionRef, transform.position, Quaternion.identity);
