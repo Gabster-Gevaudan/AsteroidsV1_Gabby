@@ -30,7 +30,7 @@ public class GameOverUI : MonoBehaviour
 
     public void Reveal()
     {
-        gameObject.SetActive(true);
+        ScorePanel.SetActive(true);
     }
 
     public void ClickPlayAgain()

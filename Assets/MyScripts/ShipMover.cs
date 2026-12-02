@@ -15,6 +15,7 @@ public class MoveShip : MonoBehaviour
     public GameObject ExplosionRef;
     public ScreenShake Shake;
     public GameOverUI GameOverUI;
+    public PauseMenuUI PauseMenuUI;
     public int GetHighScore()
     {
         return PlayerPrefs.GetInt("Hiscore", 0);
@@ -40,6 +41,14 @@ public class MoveShip : MonoBehaviour
         else
         {
             GameOverUI.Hide();
+        }
+    }
+
+    public void Pause()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            PauseMenuUI.Reveal();
         }
     }
 
