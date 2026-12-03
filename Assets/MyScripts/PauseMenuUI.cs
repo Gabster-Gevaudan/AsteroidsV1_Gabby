@@ -4,21 +4,10 @@ using UnityEngine.SceneManagement;
 public class PauseMenuUI : MonoBehaviour
 {
     public GameObject PausePanel;
-    private MoveShip ship;
 
     private void Start()
     {
-        ship = FindFirstObjectByType<MoveShip>();
         PausePanel.SetActive(false);
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Reveal();
-            Debug.Log("Pause");
-        }
     }
 
     public void Hide()
@@ -41,10 +30,12 @@ public class PauseMenuUI : MonoBehaviour
     public void ClickRestart()
     {
         SceneManager.LoadScene("SpaceRace");
+        Time.timeScale = 1f;
     }
 
     public void ClickMainMenu()
     {
         SceneManager.LoadScene("TitleScreen");
+        Time.timeScale = 1f;
     }
 }

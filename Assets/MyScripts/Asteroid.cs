@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Rock : MonoBehaviour
+public class Asteroid : MonoBehaviour
 {
     [SerializeField] private float _speed;
     [SerializeField] private Vector2Int _rockAmount;
@@ -13,7 +13,7 @@ public class Rock : MonoBehaviour
 
     public void Explode()
     {
-        MoveShip ship = FindFirstObjectByType<MoveShip>();
+        ShipMover ship = FindFirstObjectByType<ShipMover>();
         if (ship != null)
         {
             ship._score += _scoreValue;
@@ -22,7 +22,7 @@ public class Rock : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        MoveShip ship = collision.gameObject.GetComponent<MoveShip>();
+        ShipMover ship = collision.gameObject.GetComponent<ShipMover>();
         Bullet bullet = collision.gameObject.GetComponent<Bullet>();
         if (ship != null)
         {
@@ -35,11 +35,10 @@ public class Rock : MonoBehaviour
 
     private void Update()
     {
-        transform.position += Vector3.left * _speed * Time.deltaTime;
+        transform.position += Vector3.left * _speed * (Time.deltaTime * TimeController.mainTimeScale);
         Vector2 screenPos = Camera.main.WorldToScreenPoint(transform.position);
         if (screenPos.x < 0)
         {
-            Instantiate(ExplosionRef, transform.position, Quaternion.identity);
             Destroy(gameObject);
         }
     }

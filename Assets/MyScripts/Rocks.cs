@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class SmallerRocks : MonoBehaviour
+public class Rocks : MonoBehaviour
 {
 
     private void OnEnable()

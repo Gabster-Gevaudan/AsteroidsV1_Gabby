@@ -17,7 +17,7 @@ public class ScreenFlash : MonoBehaviour
     {
         _flashImage = GetComponent<Image>();
         _imageColour = _flashImage.color;
-        MoveShip ship = GetComponent<MoveShip>();
+        ShipMover ship = GetComponent<ShipMover>();
     }
 
     public IEnumerator FlashRoutine()

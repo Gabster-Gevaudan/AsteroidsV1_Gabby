@@ -6,11 +6,11 @@ public class GameOverUI : MonoBehaviour
 {
     public TMP_Text ScoreTextBox, HiScoreTextBox;
     public GameObject ScorePanel, Celebrate;
-    private MoveShip ship;
+    private ShipMover ship;
 
     private void Start()
     {
-        ship = FindFirstObjectByType<MoveShip>();
+        ship = FindFirstObjectByType<ShipMover>();
         gameObject.SetActive (false);
     }
 
@@ -23,23 +23,21 @@ public class GameOverUI : MonoBehaviour
         Celebrate.SetActive(celebrateHiScore);
     }
 
-    public void Hide()
-    {
-        ScorePanel.SetActive(false);
-    }
-
     public void Reveal()
     {
         ScorePanel.SetActive(true);
+        Time.timeScale = 0f;
     }
 
     public void ClickPlayAgain()
     {
         SceneManager.LoadScene("SpaceRace");
+        Time.timeScale = 1f;
     }
 
     public void ClickMainMenu()
     {
         SceneManager.LoadScene("TitleScreen");
+        Time.timeScale = 1f;
     }
 }

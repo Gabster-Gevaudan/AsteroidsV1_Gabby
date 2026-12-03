@@ -24,7 +24,7 @@ public class Bullet : MonoBehaviour
 
     private void Update()
     {
-        transform.position += transform.up * _speed * Time.deltaTime;
+        transform.position += transform.up * _speed * (Time.deltaTime * TimeController.mainTimeScale);
     }
 
     private IEnumerator DestroyAfterTime()

@@ -1,14 +1,17 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class MoveShip : MonoBehaviour
+public class ShipMover : MonoBehaviour
 {
     [SerializeField] private Transform _bullet;
+    [SerializeField] private Transform _tracker;
     [SerializeField] private int _healthMax = 5;
     [SerializeField] private int _healthCurrent;
     [SerializeField] private float _moveForce;
     [SerializeField] private float _rotateSpeed;
-
+    [SerializeField] private float _trackerAmmo;
+    //don't forget to make ammo add section
     public int _score = 0;
     public ScreenFlash Flash;
     private Rigidbody2D _rb;
@@ -38,43 +41,35 @@ public class MoveShip : MonoBehaviour
         {
             GameOverUI.Reveal();
         }
-        else
-        {
-            GameOverUI.Hide();
-        }
-    }
-
-    public void Pause()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            PauseMenuUI.Reveal();
-        }
     }
 
     void Update()
     {
         float horis = Input.GetAxis("Horizontal");
         float vert = Input.GetAxis("Vertical");
-
+        
         ApplyThrust(vert);
         ApplyTurn(horis);
 
-        if(Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            StartCoroutine(SlowTime());
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
         {
             Shoot();
         }
 
-        //Vector2 screenPos = Camera.main.WorldToScreenPoint(transform.position);
-        //Vector2 newScreenPos = screenPos;
-        //if (screenPos.x < 0)
-        //{
-        //    newScreenPos.x = Screen.width;
-        //}
-        //else if (screenPos.x > Screen.width)
-        //{
-        //    newScreenPos.x = 0;
-       // }
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            Target();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            PauseMenuUI.Reveal();
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -84,18 +79,23 @@ public class MoveShip : MonoBehaviour
 
     private void ApplyThrust(float amount)
     {
-        Vector2 thrust = transform.up * _moveForce * Time.deltaTime * amount;
+        Vector2 thrust = transform.up * _moveForce * Time.unscaledDeltaTime * amount;
         _rb.AddForce(thrust);
     }
 
     private void ApplyTurn(float amount)
     {
-        transform.Rotate(transform.forward, -_rotateSpeed * amount * Time.deltaTime);
+        transform.Rotate(transform.forward, -_rotateSpeed * amount * Time.unscaledDeltaTime);
+        Debug.Log("Hello!");
     }
 
     private void Shoot ()
     {
         Instantiate(_bullet, transform.position + transform.up * 0.35f, transform.rotation);
+    }
+    private void Target()
+    {
+        Instantiate(_tracker, transform.position + transform.up * 0.35f, transform.rotation);
     }
 
     public void TakeDamage(int damage)
@@ -112,6 +112,13 @@ public class MoveShip : MonoBehaviour
     public void Heal(int heal)
     {
         _healthCurrent = _healthCurrent + heal;
+    }
+
+    public IEnumerator SlowTime()
+    {
+        TimeController.mainTimeScale = 0.4f;
+        yield return new WaitForSeconds(5f);
+        TimeController.mainTimeScale = 1f;
     }
 
     public void Explode()

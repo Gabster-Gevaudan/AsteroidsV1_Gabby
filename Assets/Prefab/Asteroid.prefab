@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -4152632344046789093}
   - component: {fileID: 2390794679639131683}
   m_Layer: 6
-  m_Name: Meteor
+  m_Name: Asteroid
   m_TagString: Rock
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

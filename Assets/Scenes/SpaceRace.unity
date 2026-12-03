@@ -663,10 +663,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveShip
   _bullet: {fileID: 2953128757006269893, guid: e803bf677606d3e44a4a460008ab8491, type: 3}
+  _tracker: {fileID: 7594002927503117697, guid: e537d899cec21ba4fa9c89e95eddf3cb, type: 3}
   _healthMax: 5
   _healthCurrent: 0
-  _moveForce: 30
-  _rotateSpeed: 50
+  _moveForce: 40
+  _rotateSpeed: 60
+  _trackerAmmo: 0
   _score: 0
   Flash: {fileID: 62752654}
   ExplosionRef: {fileID: 5569600136175785233, guid: 8eab5336bdd3ddf4abd09c34248cb83c, type: 3}
@@ -1206,7 +1208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef49ea78ce98de8409558ec3364baff8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnMover
-  _amp: 4
+  _amp: -4
 --- !u!4 &579120055
 Transform:
   m_ObjectHideFlags: 0
@@ -1456,7 +1458,7 @@ GameObject:
   - component: {fileID: 720696845}
   - component: {fileID: 720696847}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: GameOverPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3212,7 +3214,7 @@ GameObject:
   - component: {fileID: 1989941293}
   - component: {fileID: 1989941295}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: PausePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

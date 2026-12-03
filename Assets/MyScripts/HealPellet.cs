@@ -7,7 +7,7 @@ public class HealPellet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        MoveShip ship = collision.gameObject.GetComponent<MoveShip>();
+        ShipMover ship = collision.gameObject.GetComponent<ShipMover>();
         if (ship != null)
         {
             ship.Heal(_collisionHeal);
@@ -17,7 +17,7 @@ public class HealPellet : MonoBehaviour
 
     private void Update()
     {
-        transform.position += Vector3.left * _speed * Time.deltaTime;
+        transform.position += Vector3.left * _speed * (Time.deltaTime * TimeController.mainTimeScale);
         Vector2 screenPos = Camera.main.WorldToScreenPoint(transform.position);
         if (screenPos.x < 0)
         {
